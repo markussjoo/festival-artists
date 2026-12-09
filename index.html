@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweden Rock 2027 — Festivalartister | Earshot for nerds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="https://www.earshotfornerds.com/sv/" target="_blank" rel="noopener noreferrer" class="brand-pill">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>EARSHOT FOR NERDS</span>
+        </a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <span class="header-context">FESTIVALGUIDE</span>
+      </div>
+      <div class="header-actions">
+        <nav class="festival-tabs" aria-label="Välj festival">
+          <button type="button" class="festival-tab active" data-festival="sweden-rock">Sweden Rock 2027</button>
+          <button type="button" class="festival-tab" data-festival="way-out-west">Way Out West 2027</button>
+        </nav>
+        <button type="button" id="refresh-live-btn" class="btn-outline-sm" title="Hämta färsk statistik direkt från earshotfornerds.com">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          <span>Synka med Earshot</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="festival-hero">
+      <div class="hero-kicker">TESTSida · LINEUP &amp; DISKOGRAFIER</div>
+      <h1 class="hero-title" id="festival-title">Sweden Rock Festival 2027</h1>
+      <p class="hero-subtitle" id="festival-subtitle">
+        9–12 juni 2027 · Sölvesborg, Sverige. Bekräftade artister länkade och berikade med källverifierad diskografidata från
+        <a href="https://www.earshotfornerds.com/sv/" target="_blank" rel="noopener noreferrer">earshotfornerds.com</a>.
+      </p>
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat-pill"><span class="stat-num" id="stat-total">68</span><span class="stat-lbl">Bekräftade artister</span></div>
+        <div class="stat-pill"><span class="stat-num" id="stat-earshot">—</span><span class="stat-lbl">Indexerade i Earshot</span></div>
+        <div class="stat-pill"><span class="stat-num" id="stat-tracks">—</span><span class="stat-lbl">Verifierade spår</span></div>
+        <div class="stat-pill"><span class="stat-num" id="stat-albums">—</span><span class="stat-lbl">Studioalbum</span></div>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="Filtrera och sortera artister">
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="search-input" placeholder="Sök artist, land eller album..." autocomplete="off" />
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Snabbfilter">
+        <button type="button" class="filter-pill active" data-filter="all">Alla</button>
+        <button type="button" class="filter-pill" data-filter="earshot">I Earshot</button>
+        <button type="button" class="filter-pill" data-filter="complete">Komplett diskografi</button>
+        <button type="button" class="filter-pill" data-filter="se">Svenska band</button>
+      </div>
+
+      <div class="select-group">
+        <select id="country-select" aria-label="Filtrera på land">
+          <option value="">Alla länder</option>
+        </select>
+        <select id="sort-select" aria-label="Sortera artister">
+          <option value="lineup">Festivalordning</option>
+          <option value="works">Flest verk</option>
+          <option value="albums">Flest studioalbum</option>
+          <option value="alpha">A–Ö</option>
+          <option value="oldest">Tidigast debut</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="results-meta" id="results-meta"></div>
+
+    <section class="artists-grid" id="artists-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Artistdata och diskografier hämtas från <a href="https://www.earshotfornerds.com/sv/" target="_blank" rel="noopener noreferrer">earshotfornerds.com</a>. Lineup baserad på bekräftade akter för <span id="footer-festival-name">Sweden Rock Festival 2027</span>.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
